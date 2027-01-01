@@ -227,3 +227,7 @@ Varias señales pueden coincidir. Una máscara cero expresa falta de evidencia s
 `./gradlew test` ejecuta JUnit 5 en modo headless sin lanzar Minecraft. Comprueba el contenido de los JAR, un millón de transferencias SPSC con vuelta del cursor, contrapresión, seqlock concurrente, asignaciones con `ThreadMXBean`, ventanas móviles, GC tardío, límites de clasificación, desbordamiento temporal, daemon, topología, detección de packs y perfiles de 4 núcleos/8 GiB y 8 núcleos/16 GiB. También cubre los límites de la política por CPU y entorno, el plugin de compatibilidad, la restauración de prioridades y el contrato experimental de consultas. El informe queda en `build/reports/tests/test/index.html`.
 
 En la validación manual de la versión 0.1.0 se cargó el JAR en Fabric con una extensión de prueba que consumió el SPI y ejecutó ambos comandos en un mundo integrado, también con Sodium 0.9.4 y Sodium Intel Companion Alpha.22 instalados. El adaptador de prueba no se distribuye. En dedicado se comprobó el arranque con `--initSettings`, con y sin consumidor, y la construcción del árbol de comandos sin clases de cliente. No se aceptó la EULA ni se ejecutó una sesión de juego en un servidor dedicado.
+
+## Licencia
+
+Java Runtime Companion y su API se distribuyen bajo la [licencia MIT](LICENSE). El Gradle Wrapper conserva su [licencia Apache 2.0](GRADLE-WRAPPER-LICENSE.txt).

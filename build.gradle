@@ -43,11 +43,16 @@ tasks.withType(AbstractArchiveTask).configureEach {
     reproducibleFileOrder = true
 }
 
+tasks.withType(Jar).configureEach {
+    from('LICENSE')
+}
+
 // Consumers compile against this small artifact and never bundle a second copy.
 def apiJar = tasks.register('apiJar', Jar) {
     archiveClassifier = 'api'
-    from sourceSets.main.output.classesDirs
-    include 'dev/javaruntime/api/**'
+    from(sourceSets.main.output.classesDirs) {
+        include 'dev/javaruntime/api/**'
+    }
 }
 assemble.dependsOn(apiJar)
 

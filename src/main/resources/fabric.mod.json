@@ -3,6 +3,8 @@
   "id": "java_runtime_companion",
   "version": "${version}",
   "name": "Java Runtime Companion",
+  "authors": ["Emilio"],
+  "license": "MIT",
   "description": "Diagnóstico de HotSpot y ajuste opcional de trabajadores de fondo para el servidor integrado.",
   "environment": "*",
   "entrypoints": {

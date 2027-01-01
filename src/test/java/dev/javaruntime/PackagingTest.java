@@ -8,6 +8,18 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class PackagingTest {
     @Test
+    void runtimeAndApiCarryTheMitLicense() throws IOException {
+        try (var runtime = new JarFile(System.getProperty("jrt.jar"));
+             var api = new JarFile(System.getProperty("jrt.apiJar"))) {
+            assertTrue(text(runtime, "fabric.mod.json").contains("\"license\": \"MIT\""));
+            String license = text(runtime, "LICENSE");
+            assertTrue(license.startsWith("MIT License"));
+            assertTrue(license.contains("Permission is hereby granted, free of charge"));
+            assertEquals(license, text(api, "LICENSE"));
+        }
+    }
+
+    @Test
     void dedicatedAndCommonClassesCannotResolveGameClient() throws IOException {
         try (var jar = new JarFile(System.getProperty("jrt.jar"))) {
             String metadata = text(jar, "fabric.mod.json");
