@@ -1,0 +1,10 @@
+.gradle/
+.gradle-local/
+.local/
+build/
+run/
+out/
+.idea/
+*.iml
+*.log
+hs_err_pid*

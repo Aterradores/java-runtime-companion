@@ -1,0 +1,9 @@
+{
+  "required": true,
+  "package": "dev.javaruntime.client.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "plugin": "dev.javaruntime.stability.StabilityPlugin",
+  "client": ["FrameBoundaryMixin", "BackgroundWorkerMixin", "BackgroundParallelismMixin",
+             "EtfBlockNameMixin", "EmfChildrenMixin", "PalettePackMixin"],
+  "injectors": { "defaultRequire": 1 }
+}

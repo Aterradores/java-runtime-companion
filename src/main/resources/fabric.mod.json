@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "java_runtime_companion",
+  "version": "${version}",
+  "name": "Java Runtime Companion",
+  "description": "Diagnóstico de HotSpot y ajuste opcional de trabajadores de fondo para el servidor integrado.",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["dev.javaruntime.JavaRuntimeCompanion"],
+    "client": ["dev.javaruntime.client.RuntimeClient"],
+    "server": ["dev.javaruntime.server.RuntimeServer"]
+  },
+  "mixins": [
+    { "config": "java-runtime-companion.client.mixins.json", "environment": "client" }
+  ],
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "=26.3",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
